@@ -331,20 +331,20 @@ html[lang="kk"] .days-pre{display:none}
 .mo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,22px)}
 .mo{position:relative;background:#fff;border:1px solid #C5D0D9;border-top:2px solid var(--or);padding:clamp(16px,1.6vw,26px);display:flex;flex-direction:column;gap:12px;align-items:flex-start;min-width:0;transition:box-shadow var(--t2) var(--e),border-color var(--t2) var(--e),opacity .7s var(--e),transform .7s var(--e)}
 .mo:hover{box-shadow:0 24px 50px -28px rgba(0,41,88,.45);border-color:var(--navy);border-top-color:var(--or)}
-.mo-fig{width:100%;aspect-ratio:4/3;max-height:clamp(160px,22vh,280px);display:grid;place-items:center;background:linear-gradient(180deg,#F7F9FB,#E9EEF2);padding:clamp(12px,1.4vw,22px);overflow:hidden}
-.mo-fig .dw{display:block;width:100%;height:100%}
-.mo-ph{background:#fff;padding:0;border:1px solid #E3E9EE}
-.mo-ph img{width:100%;height:100%;object-fit:contain;transition:transform .8s var(--e)}
-@media (hover:hover) and (pointer:fine){.mo:hover .mo-ph img{transform:scale(1.04)}.mo:hover .dw{--ln:#002958}}
-.mo .h3{font-size:clamp(22px,1.7vw,30px);overflow-wrap:break-word;hyphens:auto}
+.mo-fig{position:relative;width:100%;aspect-ratio:3/2;overflow:hidden;background:#fff;border:1px solid #E3E9EE}
+.mo-fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--e)}
+.mo-fig .mo-ct{object-fit:contain}
+@media (hover:hover) and (pointer:fine){.mo:hover .mo-fig img{transform:scale(1.04)}}
+.mo .h3{font-size:clamp(22px,1.7vw,30px);hyphens:manual}
 .mo-sub{font:500 13px/1.35 var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--steel2);margin-top:-4px}
 .mo .btn{margin-top:auto}
 @media (max-width:1100px){.mo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){
   .mo-grid{grid-template-columns:minmax(0,1fr);gap:10px}
   .mo{display:grid;grid-template-columns:minmax(0,32%) minmax(0,1fr);column-gap:14px;row-gap:8px;align-items:start;padding:14px}
-  .mo-fig{grid-row:1/4;aspect-ratio:1;max-height:none;padding:6px}
-  .mo .h3{font-size:18px;grid-column:2;overflow-wrap:normal;hyphens:manual}
+  .mo-fig{grid-row:1/4;aspect-ratio:1}
+  .mo-fig .mo-st{object-position:22% center}
+  .mo .h3{font-size:18px;grid-column:2}
   .mo-sub{grid-column:2;margin-top:0;font-size:11.5px}
   .mo .btn{grid-column:2;margin-top:4px;min-height:44px;padding:10px 14px;font-size:14px;white-space:normal}
 }
