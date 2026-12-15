@@ -337,6 +337,17 @@
     vs.forEach(function (v) { io.observe(v); });
   })();
 
+  /* ---------- GA4: обращения ---------- */
+  function ga(name, params) { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); }
+  function gaPlace(el) { var s = el.closest && el.closest('section[id],header,footer,.sticky,nav'); return s ? (s.id || s.tagName.toLowerCase()) : ''; }
+  window.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href') || '';
+    var name = /^tel:/.test(h) ? 'click_phone' : /wa\.me|whatsapp/.test(h) ? 'click_whatsapp' : /^mailto:/.test(h) ? 'click_email' : /instagram\.com/.test(h) ? 'click_instagram' : '';
+    if (name) ga(name, { link_location: gaPlace(a) });
+  }, true);
+
   /* ---------- форма ---------- */
   (function () {
     var form = $('#form');
@@ -350,6 +361,7 @@
       var v = function (id) { return ($(id).value || '').trim() || '-'; };
       var text = waText('form') + '\n' + waText('f1') + ': ' + v('#f-name') + '\n' + waText('f2') + ': ' + ph.value.trim() + '\n' + waText('f3') + ': ' + v('#f-type') + '\n' + waText('f4') + ': ' + v('#f-msg');
       ok.hidden = false;
+      ga('generate_lead', { form_type: 'zayavka', link_location: 'form' });
       window.open(WA_URL + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
     });
   })();
