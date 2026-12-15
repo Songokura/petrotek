@@ -337,8 +337,8 @@
     vs.forEach(function (v) { io.observe(v); });
   })();
 
-  /* ---------- GA4: обращения ---------- */
-  function ga(name, params) { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); }
+  /* ---------- обращения в dataLayer (GTM -> GA4) ---------- */
+  function ga(name, params) { var o = { event: name, link_location: '', form_type: '' }; for (var k in params) o[k] = params[k]; (window.dataLayer = window.dataLayer || []).push(o); }
   function gaPlace(el) { var s = el.closest && el.closest('section[id],header,footer,.sticky,nav'); return s ? (s.id || s.tagName.toLowerCase()) : ''; }
   window.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
